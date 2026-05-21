@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mario Brothers Notice Board</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 50px;
+    }
+    #header {
+      margin-bottom: 30px;
+    }
+    #pinSection, #noticeBoard {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 400px;
+      margin: 20px auto;
+    }
+    input, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #noticeBoard {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div id="header">
+    <h1>Welcome to Mario Brothers</h1>
+  </div>
+
+  <!-- PIN Entry Section -->
+  <div id="pinSection">
+    <h2>Enter PIN to Access group</h2>
+    <input type="password" id="pinInput" placeholder="Enter PIN">
+    <button onclick="checkPin()">Submit PIN</button>
+    <p id="pinMessage"></p>
+  </div>
+
+  <!-- Notice Board (hidden by default) -->
+  <div id="noticeBoard">
+    <h2>Company Notice Board</h2>
+    <p><strong>Admin Notice 1:</strong> Welcome new members!</p>
+    <p><strong>Admin Notice 2:</strong> Meeting scheduled for Friday at 5 PM.</p>
+    <p><strong>Admin Notice 3:</strong> Project updates will be shared soon.</p>
+  </div>
+
+  <script>
+    function checkPin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      const correctPin = "TECHNOLOGIA"; // <-- set your PIN here
+      if (pin === correctPin) {
+        document.getElementById("pinSection").style.display = "none";
+        document.getElementById("noticeBoard").style.display = "block";
+      } else {
+        document.getElementById("pinMessage").textContent = "❌ Incorrect PIN. Try again.";
+      }
+    }
+  </script>
+
+</body>
+</html>
